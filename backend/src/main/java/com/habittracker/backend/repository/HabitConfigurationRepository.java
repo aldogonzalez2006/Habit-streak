@@ -2,6 +2,7 @@ package com.habittracker.backend.repository;
 
 import java.time.LocalDate;
 import java.util.Optional;
+import java.util.List;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
@@ -32,5 +33,9 @@ findFirstByHabit_IdAndEffectiveUntilIsNullOrderByEffectiveFromDesc(
 boolean existsByHabit_IdAndEffectiveFromGreaterThanEqual(
         Long habitId,
         LocalDate date
+);
+
+List<HabitConfiguration> findAllByHabit_IdOrderByEffectiveFromAsc(
+        Long habitId
 );
 }
